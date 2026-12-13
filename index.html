@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Простой список дел: добавляйте задачи, отмечайте выполненные и возвращайтесь к ним позже."
+    >
+    <title>To Do List</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-header__eyebrow">Ваш спокойный план на день</p>
+    </header>
+
+    <main class="todo-app" id="todo-app">
+      <section class="todo-section" aria-labelledby="page-title">
+        <h1 class="todo-section__title" id="page-title">
+          <span class="todo-section__title-line">TO DO</span>
+          <span class="todo-section__title-line todo-section__title-line--accent">LIST</span>
+        </h1>
+
+        <form class="task-form" id="task-form">
+          <label class="task-form__label" for="task-input">Новая задача</label>
+          <div class="task-form__controls">
+            <input
+              class="task-form__input"
+              id="task-input"
+              name="task"
+              type="text"
+              placeholder="Что нужно сделать?"
+              autocomplete="off"
+              aria-describedby="task-input-hint"
+              required
+            >
+            <button class="task-form__submit" type="submit">Добавить задачу</button>
+          </div>
+          <p class="task-form__hint" id="task-input-hint">
+            Введите задачу и нажмите «Добавить задачу».
+          </p>
+        </form>
+
+        <section class="task-list-section" aria-labelledby="task-list-title">
+          <h2 class="task-list-section__title" id="task-list-title">Мои задачи</h2>
+          <ul class="task-list" id="task-list" aria-live="polite" aria-relevant="additions removals">
+            <!-- JavaScript will add task items here. -->
+          </ul>
+          <template id="task-template">
+            <li class="task-item">
+              <label class="task-item__label">
+                <input class="task-item__checkbox" type="checkbox">
+                <span class="task-item__text"></span>
+              </label>
+              <button class="task-item__delete" type="button">Удалить задачу</button>
+            </li>
+          </template>
+          <p class="task-list__empty" id="empty-state">Пока задач нет. Добавьте первую.</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__message">Один шаг за раз — и всё получится.</p>
+      <p class="site-footer__note" id="task-summary" aria-live="polite">
+        Список поможет держать важное под рукой.
+      </p>
+    </footer>
+  </body>
+</html>

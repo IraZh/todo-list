@@ -1,0 +1,8 @@
+.venv-image/
+.DS_Store
+design.jpg
+
+# Temporary image-processing previews; not used by the app.
+assets/illustrations/*-preview.png
+assets/illustrations/*-mask-check.png
+tools/process_assets.py
